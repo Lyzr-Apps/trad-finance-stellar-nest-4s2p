@@ -1,0 +1,51 @@
+{
+  "status": "complete",
+  "created_at": "2026-02-21",
+  "platform": "Trust Receipt Processing Platform",
+  "agent_ids": {
+    "document_extraction_agent": "6999ce3980d993c990b4d30d",
+    "smart_route_agent": "6999ce395c18d73bd81b8c15",
+    "document_preparation_agent": "6999ce3af7ce79af9b52a5f7",
+    "approval_agent": "6999ce3afdb12766dbc01a31",
+    "analysis_agent": "6999ce3af7ce79af9b52a5f9"
+  },
+  "rag_ids": {},
+  "schedule_ids": {},
+  "agents": [
+    {
+      "node_id": "document_extraction_agent",
+      "agent_id": "6999ce3980d993c990b4d30d",
+      "name": "TR Document Extraction Agent",
+      "type": "json",
+      "schema_file": "response_schemas/tr_document_extraction_agent_response.json"
+    },
+    {
+      "node_id": "smart_route_agent",
+      "agent_id": "6999ce395c18d73bd81b8c15",
+      "name": "TR Smart Route Agent",
+      "type": "json",
+      "schema_file": "response_schemas/tr_smart_route_agent_response.json"
+    },
+    {
+      "node_id": "document_preparation_agent",
+      "agent_id": "6999ce3af7ce79af9b52a5f7",
+      "name": "TR Document Preparation Agent",
+      "type": "json",
+      "schema_file": "response_schemas/tr_document_preparation_agent_response.json"
+    },
+    {
+      "node_id": "approval_agent",
+      "agent_id": "6999ce3afdb12766dbc01a31",
+      "name": "TR Approval Agent",
+      "type": "json",
+      "schema_file": "response_schemas/tr_approval_agent_response.json"
+    },
+    {
+      "node_id": "analysis_agent",
+      "agent_id": "6999ce3af7ce79af9b52a5f9",
+      "name": "TR Analysis Agent",
+      "type": "json",
+      "schema_file": "response_schemas/tr_analysis_agent_response.json"
+    }
+  ]
+}

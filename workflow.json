@@ -1,0 +1,108 @@
+{
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "TR Application Upload", "nodeCategory": "input"},
+      {"id": "document_extraction_agent", "type": "Agent", "label": "Document Extraction Agent", "nodeCategory": "agent"},
+      {"id": "smart_route_agent", "type": "Agent", "label": "Smart Route Thinking Agent", "nodeCategory": "agent"},
+      {"id": "document_preparation_agent", "type": "Agent", "label": "Document Preparation Agent", "nodeCategory": "agent"},
+      {"id": "approval_agent", "type": "Agent", "label": "Approval Agent", "nodeCategory": "agent"},
+      {"id": "analysis_agent", "type": "Agent", "label": "Analysis Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Processing Complete", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "document_extraction_agent"},
+      {"source": "document_extraction_agent", "target": "smart_route_agent"},
+      {"source": "smart_route_agent", "target": "document_preparation_agent"},
+      {"source": "document_preparation_agent", "target": "approval_agent"},
+      {"source": "approval_agent", "target": "analysis_agent"},
+      {"source": "analysis_agent", "target": "output_node"}
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "document_extraction_agent",
+      "agent_id": "6999ce3980d993c990b4d30d",
+      "name": "TR Document Extraction Agent",
+      "description": "Extracts key data fields from Trust Receipt application documents including importer details, LC reference, goods description, tenor, and amount.",
+      "agent_type": "json",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "tool_configs": [],
+      "managed_agents": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/tr_document_extraction_agent_response.json"
+    },
+    {
+      "node_id": "smart_route_agent",
+      "agent_id": "6999ce395c18d73bd81b8c15",
+      "name": "TR Smart Route Agent",
+      "description": "Intelligently determines the processing route for TR applications based on risk assessment, compliance requirements, and extracted data.",
+      "agent_type": "json",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "tool_configs": [],
+      "managed_agents": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/tr_smart_route_agent_response.json"
+    },
+    {
+      "node_id": "document_preparation_agent",
+      "agent_id": "6999ce3af7ce79af9b52a5f7",
+      "name": "TR Document Preparation Agent",
+      "description": "Auto-generates TR agreements, debit advices, and supporting banking documents based on extracted data and routing decisions.",
+      "agent_type": "json",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "tool_configs": [],
+      "managed_agents": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/tr_document_preparation_agent_response.json"
+    },
+    {
+      "node_id": "approval_agent",
+      "agent_id": "6999ce3afdb12766dbc01a31",
+      "name": "TR Approval Agent",
+      "description": "Manages the approval workflow for TR packages, evaluating completeness, compliance, and risk to provide approval recommendations.",
+      "agent_type": "json",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "tool_configs": [],
+      "managed_agents": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/tr_approval_agent_response.json"
+    },
+    {
+      "node_id": "analysis_agent",
+      "agent_id": "6999ce3af7ce79af9b52a5f9",
+      "name": "TR Analysis Agent",
+      "description": "Delivers analytical insights on TR processing, portfolio risk analysis, and operational metrics for trade finance management.",
+      "agent_type": "json",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "tool_configs": [],
+      "managed_agents": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/tr_analysis_agent_response.json"
+    }
+  ]
+}
